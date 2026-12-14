@@ -1,0 +1,114 @@
+
+BEGIN evaluatePostfix
+
+    CREATE an empty stack
+
+    CHECK if the expression is empty
+        RETURN an error if empty
+
+    SEPARATE expression into tokens
+
+    FOR EACH token
+
+        IF token is a number
+            PUSH number onto stack
+
+        ELSE IF token is an operator
+
+            CHECK that at least two operands are available
+
+            IF fewer than two operands
+                REPORT an error
+                STOP evaluating expression
+            END IF
+
+            POP the first number and set it to right
+            POP the second number and set it to left
+
+            CASE "+":
+                SET result to left + right
+
+            CASE "-":
+                SET result to left - right
+
+            CASE "*":
+                SET result to left * right
+
+            CASE "/":
+                IF right equals zero
+                    REPORT an error
+                    STOP evaluating expression
+                END IF
+                SET result to left / right
+
+            CASE "%":
+                IF right equals zero
+                    REPORT an error
+                    STOP evaluating expression
+                END IF
+                SET result to left % right
+
+            PUSH result back onto stack
+
+        ELSE
+            REPORT invalid input
+            STOP evaluating expression
+
+        END IF
+
+    END FOR
+
+    IF stack does not contain exactly one value
+        REPORT invalid expression
+    ELSE
+        POP and RETURN final result
+    END IF
+
+END
+
+
+BEGIN isOperator
+
+    CHECK if token is +, -, *, /, or %
+
+    RETURN true if it is an operator
+    OTHERWISE return false
+
+END
+
+
+BEGIN evaluateFile
+
+    OPEN expressions text file
+
+    IF file cannot be found
+        DISPLAY an error
+        STOP reading file
+    END IF
+
+    WHILE file has another line
+
+        READ expression
+
+        CALL evaluatePostfix
+
+        IF expression is valid
+            DISPLAY expression and result
+        ELSE
+            DISPLAY expression and error
+        END IF
+
+    END WHILE
+
+    CLOSE file
+
+END
+
+
+BEGIN main
+
+    DISPLAY Postfix Calculator title
+
+    CALL evaluateFile using expressions.txt
+
+END
